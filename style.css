@@ -1,0 +1,102 @@
+/* Cores: edite aqui */
+:root{--noite:#08241c;--pinheiro:#0f4a34;--vermelho:#c8102e;--dourado:#f2c14e;--neve:#fff8f0}
+
+@font-face{font-family:Shrikhand;src:url(fontes/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fontes/nunito-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Nunito;src:url(fontes/nunito-800.woff2) format("woff2");font-weight:800;font-display:swap}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--noite)}
+body{
+  font:500 1.0625rem/1.6 Nunito,system-ui,sans-serif;color:var(--neve);text-align:center;overflow-x:hidden;
+  background:
+    radial-gradient(90% 40rem at 50% 0,#9b0f27 0,transparent 75%),
+    radial-gradient(100% 45rem at 50% 45%,var(--pinheiro) 0,transparent 75%),
+    radial-gradient(90% 40rem at 50% 100%,#7d0c20 0,transparent 75%),
+    var(--noite);
+}
+h1,h2,.titulo{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.8rem,8vw,2.8rem);color:var(--dourado);margin-bottom:.4rem}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* Cordão de luzes */
+.pisca{
+  height:34px;margin-top:env(safe-area-inset-top);
+  background:
+    radial-gradient(ellipse 6px 9px at 12px 22px,#ff3b4e 98%,transparent) 0 0/96px 34px,
+    radial-gradient(ellipse 6px 9px at 36px 25px,#ffd35a 98%,transparent) 0 0/96px 34px,
+    radial-gradient(ellipse 6px 9px at 60px 22px,#38d27a 98%,transparent) 0 0/96px 34px,
+    radial-gradient(ellipse 6px 9px at 84px 25px,#fff 98%,transparent) 0 0/96px 34px,
+    linear-gradient(#d8b25a,#d8b25a) 0 11px/100% 2px no-repeat;
+  filter:drop-shadow(0 0 7px #ffd35a);animation:piscar 1.8s ease-in-out infinite alternate;
+}
+@keyframes piscar{from{opacity:1}to{opacity:.55}}
+
+main{max-width:68rem;margin:auto;padding:0 1rem}
+section{padding:3.5rem 0}
+
+/* Abertura */
+.abertura{padding:4.2rem 0 1rem}
+h1{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+h1>span,.elogios span{animation:surgir .9s cubic-bezier(.2,.8,.2,1) both}
+.nome{font-size:clamp(4rem,24vw,8rem);color:var(--dourado);text-shadow:0 5px 0 #7d0c20,0 0 30px #f2c14e66}
+.elogios{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.4em;font-size:clamp(1.7rem,8.4vw,3.4rem)}
+.elogios span{display:inline-block}
+.elogios span:nth-child(1){animation-delay:.35s}
+.elogios span:nth-child(2){animation-delay:.6s}
+.elogios span:nth-child(3){animation-delay:.85s}
+.resto{font:800 clamp(1.2rem,5.6vw,2rem)/1.4 Nunito,sans-serif;animation-delay:1.15s!important}
+.natal{font-size:clamp(2.8rem,15vw,6.5rem);text-shadow:0 5px 0 var(--vermelho);animation-delay:1.45s!important}
+@keyframes surgir{from{opacity:0;transform:translateY(22px) scale(.94)}}
+
+.capa{margin:1.8rem auto;max-width:52rem;padding:7px;border-radius:18px;background:linear-gradient(135deg,#fff1b8,#c99522 45%,#ffe08a);box-shadow:0 18px 45px #0008;animation:surgir 1s 1.7s both}
+.capa img{display:block;width:100%;height:auto;border-radius:12px}
+
+.botao{
+  display:inline-block;width:min(100%,24rem);min-height:3.75rem;padding:1rem 1.4rem;border:3px solid var(--dourado);border-radius:99px;
+  background:var(--vermelho);color:var(--neve);font:800 1.1rem/1.4 Nunito,sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:0 6px 0 #6d0a1c,0 12px 28px #0007;touch-action:manipulation;
+}
+.botao:active{transform:translateY(4px);box-shadow:0 2px 0 #6d0a1c}
+.secundario{background:transparent;box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* Árvore */
+.arvore{width:min(100%,25rem);height:auto;overflow:visible}
+.luz{animation:brilho 1.6s ease-in-out infinite alternate}
+@keyframes brilho{from{opacity:.35}to{opacity:1;filter:drop-shadow(0 0 7px currentColor)}}
+.estrela{fill:var(--dourado);filter:drop-shadow(0 0 10px var(--dourado));animation:piscar 1.4s infinite alternate}
+
+/* Galeria: colunas preservam a proporção original, sem cortes */
+.galeria{columns:2;column-gap:.65rem;margin-top:1.5rem}
+.foto{display:block;width:100%;margin-bottom:.65rem;padding:5px;border:0;border-radius:10px;background:var(--neve);cursor:pointer;break-inside:avoid;box-shadow:0 8px 20px #0006}
+.foto img{display:block;width:100%;height:auto;border-radius:6px}
+
+/* Surpresa */
+.surpresa-area{scroll-margin-top:3rem}
+.surpresa-area .botao{margin-top:1rem;animation:chamar 2.4s ease-in-out infinite}
+@keyframes chamar{0%,75%,100%{rotate:0deg}80%{rotate:-2.5deg}85%{rotate:2.5deg}90%{rotate:-1.5deg}}
+.cartao{max-width:34rem;margin:2rem auto 0;padding:1.8rem 1.4rem;border-radius:20px;background:var(--neve);color:#3a1017;border:6px double var(--vermelho);animation:surgir .7s both}
+.cartao p+p{margin-top:1rem}
+.cartao .titulo{font-size:2rem;color:var(--vermelho)}
+.assinatura{font-weight:800;color:var(--pinheiro)}
+
+footer{padding:2rem 1rem calc(6rem + env(safe-area-inset-bottom));font-weight:800}
+
+#musica{
+  position:fixed;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:.5rem;
+  min-height:3.25rem;padding:.6rem 1.1rem;border:2px solid var(--dourado);border-radius:99px;background:var(--noite);color:var(--neve);
+  font:800 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 18px #0008;
+}
+#musica .nota{font-size:1.4rem;color:var(--dourado)}
+
+/* Foto ampliada */
+.visor{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:#03110df5}
+.visor img{max-width:100%;min-height:0;max-height:calc(100% - 4.5rem);object-fit:contain}
+.controles{display:flex;gap:.8rem}
+.controles button{min-width:4rem;min-height:3.5rem;padding:0 1.2rem;border:2px solid var(--dourado);border-radius:99px;background:transparent;color:var(--neve);font:800 1.2rem Nunito,sans-serif;cursor:pointer}
+
+@media (min-width:700px){.galeria{columns:3;column-gap:1rem}.foto{margin-bottom:1rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:379px){#musica{width:3.5rem;height:3.5rem;justify-content:center;padding:0}#musica .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08241c">
+  <title>Feliz Natal do João</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <div class="pisca" aria-hidden="true"></div>
+
+  <button id="musica" type="button" aria-pressed="false">
+    <span class="nota" aria-hidden="true">♫</span><span class="rotulo">Ligar música</span>
+  </button>
+
+  <main>
+    <!-- ===== ABERTURA: edite a mensagem aqui ===== -->
+    <header class="abertura">
+      <h1>
+        <span class="nome">João,</span>
+        <span class="elogios"><span>lindo,</span> <span>gostosão,</span> <span>maravilhoso,</span></span>
+        <span class="resto">deseja para vocês um</span>
+        <span class="natal">Feliz Natal!</span>
+      </h1>
+      <figure class="capa">
+        <img src="fotos/grandes/foto-01.jpg" width="3840" height="2160" alt="Selfie de dois amigos fazendo joinha na festa">
+      </figure>
+      <a class="botao secundario" href="#surpresa">Quero minha surpresa</a>
+    </header>
+
+    <section class="arvore-area" aria-label="Árvore de Natal iluminada">
+      <svg class="arvore" viewBox="0 0 320 400" role="img" aria-label="Árvore de Natal com luzes piscando">
+        <defs>
+          <linearGradient id="verde" x1="0" x2="1">
+            <stop offset="0" stop-color="#1f8a55"/><stop offset="1" stop-color="#0d5a39"/>
+          </linearGradient>
+        </defs>
+        <rect x="140" y="325" width="40" height="45" fill="#6b3f22"/>
+        <path fill="url(#verde)" d="M160 165 L295 335 Q160 370 25 335 Z"/>
+        <path fill="url(#verde)" d="M160 100 L265 245 Q160 280 55 245 Z"/>
+        <path fill="url(#verde)" d="M160 45 L235 165 Q160 195 85 165 Z"/>
+        <g fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round">
+          <path d="M112 140 Q165 172 208 128"/><path d="M80 225 Q170 262 240 205"/><path d="M50 310 Q170 355 272 292"/>
+        </g>
+        <g id="luzes"></g>
+        <path class="estrela" d="M160 8 L171 36 L201 38 L178 57 L186 87 L160 70 L134 87 L142 57 L119 38 L149 36 Z"/>
+        <g class="presentes">
+          <rect x="42" y="342" width="56" height="44" rx="4" fill="#c8102e"/><rect x="65" y="342" width="10" height="44" fill="#f2c14e"/>
+          <rect x="220" y="350" width="62" height="36" rx="4" fill="#fff8f0"/><rect x="246" y="350" width="10" height="36" fill="#c8102e"/>
+          <rect x="104" y="358" width="34" height="28" rx="3" fill="#f2c14e"/><rect x="118" y="358" width="6" height="28" fill="#0d5a39"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="galeria-area">
+      <h2>Nossos momentos</h2>
+      <p>Toque em uma foto para ver grande.</p>
+      <div class="galeria">
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-01.jpg" aria-label="Ampliar: Selfie de dois amigos fazendo joinha na festa">
+          <img src="fotos/galeria/foto-01.jpg" width="1000" height="563" alt="Selfie de dois amigos fazendo joinha na festa" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-07.jpg" aria-label="Ampliar: Galera com medalhas na olimpíada de esportes">
+          <img src="fotos/galeria/foto-07.jpg" width="828" height="1104" alt="Galera com medalhas na olimpíada de esportes" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-10.jpg" aria-label="Ampliar: Casal sentado no barco, com o mar ao fundo">
+          <img src="fotos/galeria/foto-10.jpg" width="1000" height="1333" alt="Casal sentado no barco, com o mar ao fundo" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-06.jpg" aria-label="Ampliar: Seis amigos de terno em uma festa">
+          <img src="fotos/galeria/foto-06.jpg" width="1000" height="1333" alt="Seis amigos de terno em uma festa" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-05.jpg" aria-label="Ampliar: Selfie da galera em volta da mesa com bolo">
+          <img src="fotos/galeria/foto-05.jpg" width="1000" height="750" alt="Selfie da galera em volta da mesa com bolo" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-09.jpg" aria-label="Ampliar: Turma toda fazendo joinha">
+          <img src="fotos/galeria/foto-09.jpg" width="787" height="1400" alt="Turma toda fazendo joinha" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-04.jpg" aria-label="Ampliar: Turma reunida com o professor de gorro de Natal">
+          <img src="fotos/galeria/foto-04.jpg" width="1000" height="1333" alt="Turma reunida com o professor de gorro de Natal" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-08.jpg" aria-label="Ampliar: Dupla de uniforme azul na quadra">
+          <img src="fotos/galeria/foto-08.jpg" width="1000" height="1333" alt="Dupla de uniforme azul na quadra" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-11.jpg" aria-label="Ampliar: Selfie de um casal abraçado">
+          <img src="fotos/galeria/foto-11.jpg" width="1000" height="1333" alt="Selfie de um casal abraçado" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-03.jpg" aria-label="Ampliar: Três amigos com a mão no rosto, na escola">
+          <img src="fotos/galeria/foto-03.jpg" width="787" height="1400" alt="Três amigos com a mão no rosto, na escola" loading="lazy">
+        </button>
+        <button class="foto" type="button" data-grande="fotos/grandes/foto-02.jpg" aria-label="Ampliar: Meme: uma criança agradecendo a comida e um homem fotografando o prato">
+          <img src="fotos/galeria/foto-02.jpg" width="1000" height="842" alt="Meme: uma criança agradecendo a comida e um homem fotografando o prato" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <section class="surpresa-area" id="surpresa">
+      <h2>Tem um presente pra você</h2>
+      <button id="abrir" class="botao" type="button" aria-expanded="false" aria-controls="cartao">Clique para receber sua surpresa</button>
+      <!-- ===== MENSAGEM SURPRESA: edite aqui ===== -->
+      <div id="cartao" class="cartao" hidden tabindex="-1">
+        <p class="titulo">Ho ho ho! 🎁</p>
+        <p>Que o seu Natal tenha mesa cheia, abraço apertado e gente que te faz rir até a barriga doer.</p>
+        <p>Obrigado por fazer parte dessa história. Que 2027 traga saúde, paz, conquistas e muitas fotos novas pra essa galeria!</p>
+        <p class="assinatura">Com carinho, João (o lindo, gostosão e maravilhoso)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Feliz Natal e um ótimo 2027! 🎄</footer>
+
+  <div id="visor" class="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <img id="visor-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    <div class="controles">
+      <button type="button" data-acao="anterior" aria-label="Foto anterior">‹</button>
+      <button type="button" data-acao="fechar">Fechar</button>
+      <button type="button" data-acao="proxima" aria-label="Próxima foto">›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
